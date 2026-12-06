@@ -39,14 +39,14 @@ Review how Microsoft Authenticator is configured in the tenant, then prove a tes
 "MFA is enabled" isn't the same as "MFA happened." Admins have to tell apart a method being **allowed**, a user having **registered** it, and a user actually **completing** a challenge, because audits and incident investigations depend on that difference.
 
 ### What I configured
-1. Temporarily gave the configuring admin **Authentication Policy Administrator** so it could view the methods policy.
+1. Temporarily gave the configuring admin **Global Reader**, a read-only role, so it could view the methods policy and sign-in logs without being able to change them. A separate Global Administrator made the assignment, so the configuring admin never raised its own privileges.
 2. Reviewed the **Microsoft Authenticator** policy: enabled state, who it targets, and authentication mode. No changes saved.
 3. Reviewed notification settings, including **number matching**. No changes saved.
 4. Checked the **User registration details** report for the test user.
 5. Confirmed from the test user's own **Security info** page that Microsoft Authenticator is registered.
 6. Signed in as the test user in a clean browser and approved the Authenticator prompt.
 7. Found that sign-in in the logs and checked its **Authentication Details**.
-8. Removed the temporary role.
+8. Kept Global Reader for the Lab 3 log review and removed it at the end of Day 2.
 
 ### Validation
 | Check | Result |
@@ -55,7 +55,7 @@ Review how Microsoft Authenticator is configured in the tenant, then prove a tes
 | Test user's registered Authenticator method confirmed in Security info | `<pass/fail>` |
 | Sign-in log: Status Success, requirement = Multifactor authentication | `<pass/fail>` |
 | Authentication Details: Mobile app notification, Succeeded = true (fresh, not "previously satisfied") | `<pass/fail>` |
-| Temporary Authentication Policy Administrator role removed | `<pass/fail>` |
+| Temporary Global Reader role removed (end of Day 2) | `<pass/fail>` |
 
 ### Evidence
 ![Microsoft Authenticator policy settings](screenshots/day-02/lab-01/01-authenticator-policy.png)
@@ -143,7 +143,7 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 3. Opened the sign-in where I approved Authenticator and checked **Authentication Details**: a fresh *Mobile app notification*.
 4. Compared it with a sign-in that showed *Previously satisfied* / *MFA requirement satisfied by claim in the token*, which means a session was reused, not a new prompt.
 5. Opened **Report-only** on the MFA sign-in: the same policy now reported *Success*.
-6. Learned that error **50105** means the app requires user assignment. The fix is to assign the user to the app, not to reset a password or disable MFA.
+6. Reviewed (from the course's reference example, not my own tenant) that error **50105** means the app requires user assignment. The fix is to assign the user to the app, not to reset a password or disable MFA.
 
 ### Validation
 | Check | Result |
@@ -174,9 +174,11 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 
 | Lab | Role granted to configuring admin | Removed after lab |
 |---|---|---|
-| Lab 1 | Authentication Policy Administrator | `<yes/no>` |
+| Lab 1 | Global Reader (read-only) | Kept for Lab 3 |
 | Lab 2 | Conditional Access Administrator | `<yes/no>` |
-| Lab 3 | `<Reports Reader, or none needed>` | `<yes/no>` |
+| Lab 3 | Global Reader (same assignment as Lab 1) | `<yes/no>` |
+
+A read-only role was chosen for the inspection-only labs instead of a write role such as Authentication Policy Administrator.
 
 ## Security and privacy notes
 - No passwords, MFA codes, QR codes, or recovery information appear in this repository.
