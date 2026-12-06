@@ -125,7 +125,8 @@ A badly scoped Conditional Access policy can lock out every admin in a tenant. R
 | Temporary Conditional Access Administrator role removed | `<pass/fail>` |
 
 ### Evidence
-<img width="480" height="395" alt="image" src="https://github.com/user-attachments/assets/99d240c5-91dd-4e77-bf78-a6b161cb5a8a" />
+<img width="484" height="412" alt="image" src="https://github.com/user-attachments/assets/dce319c8-d41d-45ff-b653-3aa4b541e364" />
+
 
 Figure 2.1: Policy assignments: one test user included; the Global Administrator role and the configuring admin excluded to preserve recovery access.
 
