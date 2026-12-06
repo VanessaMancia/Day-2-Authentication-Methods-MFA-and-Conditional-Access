@@ -86,7 +86,7 @@ Figure 1.5: Sign-in log for the test user's Azure Portal sign-in: Success under 
 - Use **authentication strengths** in Conditional Access to require stronger methods for admins.
 
 ### Key takeaway
-`<In my own words: allowed vs. registered vs. actually completed MFA, and how the logs show the difference.>`
+`<MFA has three separate layers: a method can be **allowed** by the tenant, **registered** by the user, and **completed** during a sign-in, and each needs its own proof. In my tenant, Authenticator showed *Disabled* in the Authentication methods policy, but users could still use it through legacy settings and Security Defaults. The registration report showed *No results*, but the user's Security info confirmed Authenticator was registered. The sign-in log showed *Success* with MFA required, but recorded it as *Previously satisfied* (met by a token), not as a new Authenticator prompt. The lesson: don't trust a single setting or report. Check the policy, the user's registration, and the sign-in log, and document what the evidence actually shows.>`
 
 **Control mapping:** NIST 800-53 IA-2 (Identification and Authentication), IA-2(1) (MFA to Privileged Accounts), IA-5 (Authenticator Management)
 
