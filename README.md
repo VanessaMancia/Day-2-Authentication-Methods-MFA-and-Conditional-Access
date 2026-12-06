@@ -70,7 +70,10 @@ Figure 1.2: Microsoft Authenticator policy reviewed read-only: the modern method
 
 Figure 1.3: Authenticator Configure tab, reviewed read-only: number matching Enabled for all users, OTP off, and app name, location, and companion app settings Microsoft managed. No changes saved.
 
-![Test user's Security info](screenshots/day-02/lab-01/03-security-info.png)
+<img width="653" height="200" alt="image" src="https://github.com/user-attachments/assets/0b139037-9a36-4333-a458-3cb14b3c5564" />
+
+*Figure 1.4 — Test user's Security info page showing Microsoft Authenticator registered for MFA.*
+
 
 ![Sign-in log authentication details](screenshots/day-02/lab-01/04-mfa-authentication-details.png)
 
