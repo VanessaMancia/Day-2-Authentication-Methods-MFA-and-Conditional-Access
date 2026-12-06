@@ -147,7 +147,7 @@ Figure 2.4: What If for the test user (Azure Portal, Windows, Browser): SC300-La
 
 Figure 2.5: What If for the configuring admin: SC300-Lab-CA-MFA will not apply, reason Users and groups (excluded).
 
-![Sign-in log Report-only result](screenshots/day-02/lab-02/06-report-only-result.png)
+Figure 2.6: A real test-user sign-in evaluated by SC300-Lab-CA-MFA in report-only mode. Result: Report-only: Success, because MFA was already satisfied. Nothing was enforced.
 
 ### In production I would
 - Roll out every new policy in **Report-only** first, review impact with the Conditional Access insights workbook, then enable it in stages.
