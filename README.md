@@ -143,7 +143,10 @@ Figure 2.3: SC300-Lab-CA-MFA created as a user policy in Report-only state, save
 
 Figure 2.4: What If for the test user (Azure Portal, Windows, Browser): SC300-Lab-CA-MFA will apply, Require MFA, Report-only.
 
-![What If: policy excluded for admin](screenshots/day-02/lab-02/05-what-if-excluded.png)
+<img width="554" height="144" alt="image" src="https://github.com/user-attachments/assets/81392f05-a031-448b-a9c7-0681bdeee49d" />
+
+Figure 2.5: What If for the configuring admin: SC300-Lab-CA-MFA will not apply, reason Users and groups (excluded).
+
 ![Sign-in log Report-only result](screenshots/day-02/lab-02/06-report-only-result.png)
 
 ### In production I would
