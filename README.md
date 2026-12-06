@@ -75,7 +75,9 @@ Figure 1.3: Authenticator Configure tab, reviewed read-only: number matching Ena
 *Figure 1.4 — Test user's Security info page showing Microsoft Authenticator registered for MFA.*
 
 
-![Sign-in log authentication details](screenshots/day-02/lab-01/04-mfa-authentication-details.png)
+<img width="821" height="139" alt="image" src="https://github.com/user-attachments/assets/f1e46040-8dcf-420b-94b4-6a746865b982" />
+
+Figure 1.5: Sign-in log for the test user's Azure Portal sign-in: Success under Security Defaults, recorded as "Previously satisfied / MFA requirement satisfied by claim in the token" even though a number-matching prompt was approved during the sign-in.
 
 ### In production I would
 - Move users toward **phishing-resistant** methods (passkeys / FIDO2, Windows Hello for Business) and phase out SMS and voice.
