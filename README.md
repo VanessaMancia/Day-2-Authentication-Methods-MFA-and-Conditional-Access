@@ -66,7 +66,9 @@ Review how Microsoft Authenticator is configured in the tenant, then prove a tes
 
 Figure 1.2: Microsoft Authenticator policy reviewed read-only: the modern methods policy shows it disabled, with target All users, registration Optional, and mode Any. No changes saved.
 
-![Number matching setting](screenshots/day-02/lab-01/02-number-matching.png)
+<img width="463" height="594" alt="image" src="https://github.com/user-attachments/assets/69fd99ac-a953-45fb-ae02-2709129ee93b" />
+
+Figure 1.3: Authenticator Configure tab, reviewed read-only: number matching Enabled for all users, OTP off, and app name, location, and companion app settings Microsoft managed. No changes saved.
 
 ![Test user's Security info](screenshots/day-02/lab-01/03-security-info.png)
 
