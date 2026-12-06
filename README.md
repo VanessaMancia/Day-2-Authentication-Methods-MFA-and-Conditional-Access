@@ -1,1 +1,193 @@
-# Day-2-Authentication-Methods-MFA-and-Conditional-Access
+# Day 2 — Implement Authentication and Access Management (Microsoft Entra ID)
+
+Hands-on authentication and access-control labs in my own Microsoft Entra ID test tenant, built while preparing for the **Microsoft SC-300: Identity and Access Administrator** exam.
+
+> **Lab environment:** personal, non-production Entra ID tenant used only for training.
+> No work, client, or production systems were involved. Tenant IDs, object IDs, request IDs, and full usernames are redacted in all screenshots. No MFA codes, QR codes, or passwords appear anywhere.
+
+---
+
+## Skills demonstrated
+
+| Area | What I did |
+|---|---|
+| Authentication methods | Reviewed the Microsoft Authenticator policy, targeting, and number matching without changing tenant settings |
+| MFA | Completed and verified a fresh MFA challenge for a test user |
+| Conditional Access | Built a narrowly scoped MFA policy in **Report-only** mode, with admin and emergency-access exclusions |
+| Policy testing | Used the **What If** tool to prove who a policy does and doesn't apply to |
+| Troubleshooting | Read sign-in logs to tell a fresh MFA prompt apart from a reused session token, and to interpret report-only results |
+| Least privilege | Granted each admin role only for the lab that needed it, then removed it |
+
+## Environment
+
+| Item | Value |
+|---|---|
+| Tenant | Personal Entra ID test tenant (`<tenant>.onmicrosoft.com`) |
+| Licensing | Microsoft Entra ID P2 (trial), assigned only to the test user |
+| Configuring admin | `SC300-Lab-Admin` — Privileged Role Administrator; temporary lab roles added and removed per lab |
+| Test user | `SC300-Lab-Helpdesk` — P2 licensed, Microsoft Authenticator registered |
+| Emergency access | Separate cloud-only Global Administrator, excluded from all policies |
+
+---
+
+## Lab 1 — Authentication methods and MFA
+
+### Objective
+Review how Microsoft Authenticator is configured in the tenant, then prove a test user completed a **fresh** MFA challenge using sign-in logs.
+
+### Why it matters
+"MFA is enabled" isn't the same as "MFA happened." Admins have to tell apart a method being **allowed**, a user having **registered** it, and a user actually **completing** a challenge, because audits and incident investigations depend on that difference.
+
+### What I configured
+1. Temporarily gave the configuring admin **Authentication Policy Administrator** so it could view the methods policy.
+2. Reviewed the **Microsoft Authenticator** policy: enabled state, who it targets, and authentication mode. No changes saved.
+3. Reviewed notification settings, including **number matching**. No changes saved.
+4. Checked the **User registration details** report for the test user.
+5. Confirmed from the test user's own **Security info** page that Microsoft Authenticator is registered.
+6. Signed in as the test user in a clean browser and approved the Authenticator prompt.
+7. Found that sign-in in the logs and checked its **Authentication Details**.
+8. Removed the temporary role.
+
+### Validation
+| Check | Result |
+|---|---|
+| Authenticator policy reviewed, nothing saved | `<pass/fail>` |
+| Test user's registered Authenticator method confirmed in Security info | `<pass/fail>` |
+| Sign-in log: Status Success, requirement = Multifactor authentication | `<pass/fail>` |
+| Authentication Details: Mobile app notification, Succeeded = true (fresh, not "previously satisfied") | `<pass/fail>` |
+| Temporary Authentication Policy Administrator role removed | `<pass/fail>` |
+
+### Evidence
+![Microsoft Authenticator policy settings](screenshots/day-02/lab-01/01-authenticator-policy.png)
+![Number matching setting](screenshots/day-02/lab-01/02-number-matching.png)
+![Test user's Security info](screenshots/day-02/lab-01/03-security-info.png)
+![Sign-in log authentication details](screenshots/day-02/lab-01/04-mfa-authentication-details.png)
+
+### In production I would
+- Move users toward **phishing-resistant** methods (passkeys / FIDO2, Windows Hello for Business) and phase out SMS and voice.
+- Keep **number matching** and app/location context on for push notifications to reduce MFA-fatigue attacks.
+- Use a **registration campaign** and the registration report to find users who haven't set up MFA.
+- Use **authentication strengths** in Conditional Access to require stronger methods for admins.
+
+### Key takeaway
+`<In my own words: allowed vs. registered vs. actually completed MFA, and how the logs show the difference.>`
+
+**Control mapping:** NIST 800-53 IA-2 (Identification and Authentication), IA-2(1) (MFA to Privileged Accounts), IA-5 (Authenticator Management)
+
+---
+
+## Lab 2 — Conditional Access: one-user, report-only MFA policy
+
+### Objective
+Create a Conditional Access policy that **would** require MFA for one test user, run it in **Report-only** mode, and prove its scope with the What If tool and real sign-in logs.
+
+### Why it matters
+A badly scoped Conditional Access policy can lock out every admin in a tenant. Report-only mode lets you see who a policy *would* affect before you turn it on, which is the safe way to roll out access controls.
+
+### What I configured
+1. Temporarily gave the configuring admin **Conditional Access Administrator**.
+2. Created policy **`SC300-Lab-CA-MFA`**:
+   - **Include:** only `SC300-Lab-Helpdesk` (never All users)
+   - **Exclude:** the **Global Administrator** role and the configuring admin account, to keep recovery access
+   - **Target resources:** All resources
+   - **Grant:** Require multifactor authentication (one control only)
+   - **State:** **Report-only**
+3. Used **What If** for the test user: the policy *applies*.
+4. Used **What If** for the configuring admin: the policy *does not apply* (excluded).
+5. Signed in as the test user and checked the **Report-only** tab in the sign-in logs.
+6. Removed the temporary role.
+
+### Validation
+| Check | Result |
+|---|---|
+| Exactly one included user; admin and Global Admin role excluded | `<pass/fail>` |
+| One grant control (Require MFA); policy state Report-only | `<pass/fail>` |
+| What If (test user): SC300-Lab-CA-MFA listed under policies that will apply | `<pass/fail>` |
+| What If (configuring admin): listed under will **not** apply, reason Users and groups | `<pass/fail>` |
+| Sign-in log Report-only result: *User action required* (first factor) / *Success* (after MFA) | `<pass/fail>` |
+| Policy never switched to On | `<pass/fail>` |
+| Temporary Conditional Access Administrator role removed | `<pass/fail>` |
+
+### Evidence
+![Policy assignments: one user included, admins excluded](screenshots/day-02/lab-02/01-policy-assignments.png)
+![Grant control: Require MFA](screenshots/day-02/lab-02/02-grant-require-mfa.png)
+![Policy list showing Report-only state](screenshots/day-02/lab-02/03-report-only-state.png)
+![What If: policy applies to test user](screenshots/day-02/lab-02/04-what-if-applies.png)
+![What If: policy excluded for admin](screenshots/day-02/lab-02/05-what-if-excluded.png)
+![Sign-in log Report-only result](screenshots/day-02/lab-02/06-report-only-result.png)
+
+### In production I would
+- Roll out every new policy in **Report-only** first, review impact with the Conditional Access insights workbook, then enable it in stages.
+- Keep **two emergency access (break-glass) accounts** excluded from all policies and monitor every sign-in to them.
+- Target **groups**, not individual users, so policy scope follows group membership.
+- Build a baseline set: MFA for all users, stronger MFA for admins, block legacy authentication, and risk-based policies with P2.
+
+### Key takeaway
+`<What report-only means, and why exclusions protect you from locking yourself out.>`
+
+**Control mapping:** NIST 800-53 AC-3 (Access Enforcement), IA-2(1) (MFA), CM-3 (Configuration Change Control — test before enforcing), AC-2 (emergency access)
+
+---
+
+## Lab 3 — Authentication troubleshooting with sign-in logs
+
+### Objective
+Use my own Day 2 sign-ins to read the sign-in logs like an investigator: status, authentication details, and Conditional Access report-only results.
+
+### Why it matters
+When a user says "I can't sign in" or an auditor asks "prove MFA is working," the sign-in log is the evidence. Knowing what each field means helps you fix the real cause instead of resetting passwords or adding admin roles that don't help.
+
+### What I did
+1. Filtered **Sign-in logs** to the test user and the time window of my Day 2 tests.
+2. Opened the earlier sign-in and checked **Basic info** and **Report-only**: the policy reported *User action required*.
+3. Opened the sign-in where I approved Authenticator and checked **Authentication Details**: a fresh *Mobile app notification*.
+4. Compared it with a sign-in that showed *Previously satisfied* / *MFA requirement satisfied by claim in the token*, which means a session was reused, not a new prompt.
+5. Opened **Report-only** on the MFA sign-in: the same policy now reported *Success*.
+6. Learned that error **50105** means the app requires user assignment. The fix is to assign the user to the app, not to reset a password or disable MFA.
+
+### Validation
+| Check | Result |
+|---|---|
+| Found my test sign-ins by user and time | `<pass/fail>` |
+| Told apart a fresh MFA challenge from a previously satisfied token claim | `<pass/fail>` |
+| Report-only result changed from *User action required* to *Success* after MFA, and I can explain why | `<pass/fail>` |
+| Can explain error 50105 and the correct fix | `<pass/fail>` |
+
+### Evidence
+![Filtered sign-in logs](screenshots/day-02/lab-03/01-filtered-sign-ins.png)
+![Previously satisfied vs. fresh MFA](screenshots/day-02/lab-03/02-previously-satisfied.png)
+![Report-only comparison](screenshots/day-02/lab-03/03-report-only-comparison.png)
+
+### In production I would
+- Send sign-in and audit logs to a **Log Analytics workspace or SIEM** (e.g., Microsoft Sentinel) for longer retention and alerting.
+- Build saved queries for common helpdesk cases: account locked, MFA failed, app assignment missing, CA blocked.
+- Give helpdesk staff **Reports Reader** for log access instead of a broader admin role.
+
+### Key takeaway
+`<How to read a sign-in log: what "previously satisfied" means, and how report-only results change after MFA.>`
+
+**Control mapping:** NIST 800-53 AU-6 (Audit Record Review, Analysis, and Reporting), AU-2 (Event Logging), IR-4 (Incident Handling)
+
+---
+
+## Temporary role log (least privilege)
+
+| Lab | Role granted to configuring admin | Removed after lab |
+|---|---|---|
+| Lab 1 | Authentication Policy Administrator | `<yes/no>` |
+| Lab 2 | Conditional Access Administrator | `<yes/no>` |
+| Lab 3 | `<Reports Reader, or none needed>` | `<yes/no>` |
+
+## Security and privacy notes
+- No passwords, MFA codes, QR codes, or recovery information appear in this repository.
+- Tenant IDs, object IDs, request IDs, and full UPNs are redacted in screenshots.
+- The Conditional Access policy was kept in Report-only mode and never enforced.
+- Step-by-step instructions came from a paid course and are summarized in my own words, not reproduced.
+
+## References
+- [SC-300 exam study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300)
+- [Manage authentication methods](https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage)
+- [Conditional Access report-only mode](https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only)
+- [Conditional Access What If tool](https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool)
+- [Emergency access accounts](https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access)
+- [Sign-in logs in Microsoft Entra ID](https://learn.microsoft.com/entra/identity/monitoring-health/concept-sign-ins)
