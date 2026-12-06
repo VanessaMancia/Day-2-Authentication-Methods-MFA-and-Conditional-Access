@@ -134,7 +134,10 @@ Figure 2.1: Policy assignments: one test user included; the Global Administrator
 Figure 2.2: Grant control set to Require multifactor authentication only; no other controls selected.
 
 
-![Policy list showing Report-only state](screenshots/day-02/lab-02/03-report-only-state.png)
+<img width="863" height="336" alt="image" src="https://github.com/user-attachments/assets/81998786-61e8-4802-aa72-ec0baf43936a" />
+
+Figure 2.3: SC300-Lab-CA-MFA created as a user policy in Report-only state, saved even with Security Defaults still enabled, so it records results without enforcing them.
+
 ![What If: policy applies to test user](screenshots/day-02/lab-02/04-what-if-applies.png)
 ![What If: policy excluded for admin](screenshots/day-02/lab-02/05-what-if-excluded.png)
 ![Sign-in log Report-only result](screenshots/day-02/lab-02/06-report-only-result.png)
