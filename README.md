@@ -139,7 +139,10 @@ Figure 2.2: Grant control set to Require multifactor authentication only; no oth
 
 Figure 2.3: SC300-Lab-CA-MFA created as a user policy in Report-only state, saved even with Security Defaults still enabled, so it records results without enforcing them.
 
-![What If: policy applies to test user](screenshots/day-02/lab-02/04-what-if-applies.png)
+<img width="575" height="140" alt="image" src="https://github.com/user-attachments/assets/3edaf149-374c-4b3c-b4b6-315191fde90f" />
+
+Figure 2.4: What If for the test user (Azure Portal, Windows, Browser): SC300-Lab-CA-MFA will apply, Require MFA, Report-only.
+
 ![What If: policy excluded for admin](screenshots/day-02/lab-02/05-what-if-excluded.png)
 ![Sign-in log Report-only result](screenshots/day-02/lab-02/06-report-only-result.png)
 
