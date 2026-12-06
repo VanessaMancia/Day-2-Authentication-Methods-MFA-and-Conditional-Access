@@ -58,9 +58,18 @@ Review how Microsoft Authenticator is configured in the tenant, then prove a tes
 | Temporary Global Reader role removed (end of Day 2) | `<pass/fail>` |
 
 ### Evidence
-![Microsoft Authenticator policy settings](screenshots/day-02/lab-01/01-authenticator-policy.png)
+<img width="767" height="206" alt="image" src="https://github.com/user-attachments/assets/ba63d043-66a4-4a15-adbd-1a02a33c0bdb" />
+
+*Figure 1.1 — Global Reader (read-only) temporarily assigned to SC300-Lab-Admin by a separate Global Administrator.*
+
+<img width="844" height="206" alt="image" src="https://github.com/user-attachments/assets/82348f76-5744-4885-8a04-f4181a8cfe98" />
+
+Figure 1.2: Microsoft Authenticator policy reviewed read-only: the modern methods policy shows it disabled, with target All users, registration Optional, and mode Any. No changes saved.
+
 ![Number matching setting](screenshots/day-02/lab-01/02-number-matching.png)
+
 ![Test user's Security info](screenshots/day-02/lab-01/03-security-info.png)
+
 ![Sign-in log authentication details](screenshots/day-02/lab-01/04-mfa-authentication-details.png)
 
 ### In production I would
