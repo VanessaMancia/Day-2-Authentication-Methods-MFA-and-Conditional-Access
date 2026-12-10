@@ -217,10 +217,9 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 
 *Figure 3.4 — The Success event 11 seconds later (same sign-in): Previously satisfied / MFA requirement satisfied by claim in the token. It reused the token from the Interrupted step rather than showing a new prompt.*
 
-<!-- Add the Failure event screenshot here -->
-![Failure event](screenshots/day-02/lab-03/05-failure-event.png)
+<img width="856" height="434" alt="image" src="https://github.com/user-attachments/assets/d7e1d080-acbd-4a60-907d-3e837ddbb9f7" />
 
-*Figure 3.5 — `<Failure event: error code and failure reason>`*
+*Figure 3.5 — Failure event: error 50126 (invalid username or password) at the first-factor step. A correct retry seconds later succeeded with MFA, which indicates a simple typo rather than an attack.*
 
 ### In production I would
 - Send sign-in and audit logs to a **Log Analytics workspace or SIEM** (e.g., Microsoft Sentinel) for longer retention and alerting.
