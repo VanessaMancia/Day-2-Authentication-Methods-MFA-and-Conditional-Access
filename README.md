@@ -80,9 +80,6 @@ Review how Microsoft Authenticator is configured in the tenant, then prove a tes
 
 *Figure 1.4 — Test user's Security info page showing Microsoft Authenticator registered for MFA.*
 
-<!-- Replace the next line with your uploaded 01:46:03Z Authentication Details screenshot -->
-![Fresh MFA authentication details](screenshots/day-02/lab-01/04-mfa-authentication-details.png)
-
 <img width="1568" height="311" alt="image" src="https://github.com/user-attachments/assets/5ea4a4cc-551c-4e79-a693-e4ac6684a56c" />
 
 *Figure 1.5 — Authentication Details for the test user's sign-in: Password (correct) and Mobile app notification (MFA completed), recorded on the Interrupted "Stay signed in?" step, which proves a fresh second factor.*
