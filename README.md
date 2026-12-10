@@ -213,9 +213,9 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 
 *Figure 3.3 — Authentication Details for the Interrupted event: Password (correct) and Mobile app notification (MFA completed), proving a fresh second factor under Security Defaults.*
 
-<img width="821" height="139" alt="image" src="https://github.com/user-attachments/assets/f1e46040-8dcf-420b-94b4-6a746865b982" />
+<img width="1568" height="393" alt="image" src="https://github.com/user-attachments/assets/78a062ae-2e8d-4429-83a2-4fbb4a364c5a" />
 
-*Figure 3.4 — The Success event seconds later: Previously satisfied / MFA requirement satisfied by claim in the token, which reused the token from the Interrupted step rather than showing a new prompt.*
+*Figure 3.4 — The Success event 11 seconds later (same sign-in): Previously satisfied / MFA requirement satisfied by claim in the token. It reused the token from the Interrupted step rather than showing a new prompt.*
 
 <!-- Add the Failure event screenshot here -->
 ![Failure event](screenshots/day-02/lab-03/05-failure-event.png)
