@@ -56,7 +56,7 @@ Review how Microsoft Authenticator is configured in the tenant, then prove a tes
 | Test user's registered Authenticator method confirmed in Security info | Pass |
 | Sign-in log: Status Success, requirement = Multifactor authentication | Pass |
 | Authentication Details: Mobile app notification, Succeeded = true (fresh, not "previously satisfied") | Pass — found on the Interrupted event (see note) |
-| Temporary Global Reader role removed (end of Day 2) | `<pass/fail>` |
+| Temporary Global Reader role removed (end of Day 2) | Pass |
 
 > **Notes:**
 > - **Authenticator showed *Disabled*** in the Authentication methods policy, yet the test user could register and use it. Entra also honors the older legacy MFA/SSPR method settings, and **Security Defaults** required MFA. A method that looks disabled in one policy isn't proof that users can't use it.
@@ -197,7 +197,7 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 | Found my test sign-ins by user and time | Pass |
 | Told apart a fresh MFA challenge from a previously satisfied token claim | Pass |
 | Read Report-only results on the Interrupted and Success events, and can explain why both showed *Success* | Pass |
-| Diagnosed a real Failure event from its error code | `<pass/fail>` |
+| Diagnosed a real Failure event from its error code | Pass |
 | Can explain error 50105 and the correct fix | Pass |
 
 ### Evidence
@@ -240,7 +240,7 @@ One sign-in can create several log events, and the important evidence isn't alwa
 |---|---|---|
 | Lab 1 | Global Reader (read-only) | Kept for Lab 3 |
 | Lab 2 | Conditional Access Administrator | Yes |
-| Lab 3 | Global Reader (same assignment as Lab 1) | `<yes/no>` |
+| Lab 3 | Global Reader (same assignment as Lab 1) | Yes |
 
 A read-only role was chosen for the inspection-only labs instead of a write role such as Authentication Policy Administrator.
 
