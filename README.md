@@ -188,7 +188,7 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 3. Opened its **Authentication Details**: **Password** (correct) and **Mobile app notification → MFA completed**, which is the fresh second factor.
 4. Compared it with the **Success** event that followed, which showed only *Previously satisfied / MFA requirement satisfied by claim in the token*, because it reused the token from the step before.
 5. Opened **Report-only** on both events: SC300-Lab-CA-MFA reported *Success* on each, because MFA had already been completed.
-6. 6. Investigated a real **Failure** event: error **50126** (invalid username or password) at the first-factor step, followed seconds later by a successful sign-in with MFA, which points to a typo. In production, a single 50126 needs no action, repeated ones for one user point to a forgotten password or lockout, and many across users from unfamiliar IPs suggest password spray.
+6. Investigated a real **Failure** event: error **50126** (invalid username or password) at the first-factor step, followed seconds later by a successful sign-in with MFA, which points to a typo. In production, a single 50126 needs no action, repeated ones for one user point to a forgotten password or lockout, and many across users from unfamiliar IPs suggest password spray.
 7. Reviewed (from the course's reference example, not my own tenant) that error **50105** means the app requires user assignment. The fix is to assign the user to the app, not to reset a password or disable MFA.
 
 ### Validation
