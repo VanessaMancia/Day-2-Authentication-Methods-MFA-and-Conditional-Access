@@ -190,8 +190,19 @@ When a user says "I can't sign in" or an auditor asks "prove MFA is working," th
 | Can explain error 50105 and the correct fix | `<pass/fail>` |
 
 ### Evidence
-![Filtered sign-in logs](screenshots/day-02/lab-03/01-filtered-sign-ins.png)
-![Previously satisfied vs. fresh MFA](screenshots/day-02/lab-03/02-previously-satisfied.png)
+<img width="851" height="503" alt="image" src="https://github.com/user-attachments/assets/82dd87f0-9167-42aa-9cee-8344b088cd35" />
+
+Figure 3.1: Sign-in logs filtered to the test user over the last 7 days. The Day 2 sign-ins include Interrupted first-factor events, successes, and one failure.
+
+<img width="1265" height="952" alt="image" src="https://github.com/user-attachments/assets/696791da-7bf3-4742-b90f-553da1fed336" />
+
+<img width="1568" height="380" alt="image" src="https://github.com/user-attachments/assets/7bf5daa3-25c4-4ae2-9ed5-54b7f6bb0df7" />
+
+Figure 3.3: Authentication Details for the Interrupted event: Password (correct) and Mobile app notification (MFA completed), proving a fresh second factor under Security Defaults.
+
+
+Figure 3.2: An Interrupted event for the test user: the "Stay signed in?" prompt, an expected step in the sign-in flow that comes after MFA, not a failure.
+
 ![Report-only comparison](screenshots/day-02/lab-03/03-report-only-comparison.png)
 
 ### In production I would
